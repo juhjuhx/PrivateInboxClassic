@@ -48,6 +48,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".OfflineExchangeActivity"
+            android:exported="false"
+            android:label="離線交換" />
         <service
             android:name=".PrivateNotificationListener"
             android:label="Private Inbox Classic 通知監聽"

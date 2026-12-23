@@ -1320,6 +1320,7 @@ class InboxDatabase(private val appContext: Context) :
                     db.delete(ConversationStore.TABLE_MERGE_LOG, null, null)
                     db.delete(ConversationStore.TABLE_ALIASES, null, null)
                     db.delete(ConversationStore.TABLE_CONVERSATIONS, null, null)
+                    OfflineSyncStore.clearPersistedData(db)
                     db.delete("messages", null, null)
                     db.setTransactionSuccessful()
                 } finally {

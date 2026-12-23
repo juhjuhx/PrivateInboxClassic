@@ -1,7 +1,7 @@
 package tw.personal.privateinbox.dhc
 
 import android.content.Context
-import android.util.Base64
+import java.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -85,14 +85,9 @@ object DhcExporter {
         ).joinToString("\u0000")
         val digest = MessageDigest.getInstance("SHA-256")
             .digest(material.toByteArray(Charsets.UTF_8))
-        // NO_WRAP matters: Android's Base64 appends a trailing newline by
-        // default, which made the Kotlin id differ from the Python one by a
-        // single character. The two sides have to agree byte for byte, or the
-        // import is not idempotent across them.
-        val encoded = Base64.encodeToString(
-            digest.copyOf(15),
-            Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP
-        )
+        // The alphabet and padding must match the Python urlsafe encoder byte
+        // for byte, or the importer is not idempotent across both runtimes.
+        val encoded = Base64.getUrlEncoder().withoutPadding().encodeToString(digest.copyOf(15))
         return "msg_" + encoded.trimEnd('=', '\n', '\r')
     }
 
@@ -159,8 +154,8 @@ object DhcExporter {
         header.put("schema_version", SCHEMA_VERSION)
         header.put("kdf", KDF_ALGORITHM)
         header.put("kdf_iterations", iterations)
-        header.put("kdf_salt", Base64.encodeToString(salt, Base64.NO_WRAP))
-        header.put("nonce", Base64.encodeToString(nonce, Base64.NO_WRAP))
+        header.put("kdf_salt", Base64.getEncoder().encodeToString(salt))
+        header.put("nonce", Base64.getEncoder().encodeToString(nonce))
         header.put("cipher", CIPHER_ALGORITHM)
         header.put("body_length", plaintext.size)
         val headerBytes = header.toString().toByteArray(Charsets.UTF_8)
@@ -219,8 +214,8 @@ object DhcExporter {
             if (header.optString("kdf") != KDF_ALGORITHM) return null
             val iterations = header.optInt("kdf_iterations", 0)
             if (iterations < MIN_ITERATIONS) return null
-            val salt = Base64.decode(header.getString("kdf_salt"), Base64.NO_WRAP)
-            val nonce = Base64.decode(header.getString("nonce"), Base64.NO_WRAP)
+            val salt = Base64.getDecoder().decode(header.getString("kdf_salt"))
+            val nonce = Base64.getDecoder().decode(header.getString("nonce"))
             if (salt.size != SALT_LENGTH || nonce.size != NONCE_LENGTH) return null
 
             val aad = container.copyOfRange(0, magic.size + 4 + headerLength)
@@ -271,8 +266,7 @@ object DhcExporter {
         val prefs = context.getSharedPreferences("dhc_export", Context.MODE_PRIVATE)
         prefs.getString("device_id", null)?.let { return it }
         val bytes = ByteArray(16).also { random.nextBytes(it) }
-        val id = "dev_" + Base64.encodeToString(bytes, Base64.URL_SAFE or Base64.NO_PADDING)
-            .trimEnd('=')
+        val id = "dev_" + Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
         prefs.edit().putString("device_id", id).apply()
         return id
     }
@@ -280,7 +274,6 @@ object DhcExporter {
     /** A fresh export identifier. */
     fun newExportId(): String {
         val bytes = ByteArray(12).also { random.nextBytes(it) }
-        return "exp_" + Base64.encodeToString(bytes, Base64.URL_SAFE or Base64.NO_PADDING)
-            .trimEnd('=')
+        return "exp_" + Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
     }
 }
