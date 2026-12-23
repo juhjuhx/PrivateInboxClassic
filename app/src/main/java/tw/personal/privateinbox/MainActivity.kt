@@ -696,6 +696,17 @@ class MainActivity : ComponentActivity() {
         // Platform filter bar: the selected source filters the list below. The
         // search query and the selected platform are independent.
         root.addView(platformFilterBar())
+        root.addView(txt("⇄ 離線交換｜匯出、預覽、來源與刪除", 15f, BLUE_DARK, true).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            background = rounded(0xffeaf2f8.toInt(), 0, LINE)
+            setPadding(16.dp(), 0, 16.dp(), 0)
+            minHeight = 46.dp()
+            contentDescription = "開啟離線交換"
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, OfflineExchangeActivity::class.java))
+            }
+        }, LinearLayout.LayoutParams(-1, 46.dp()))
+        root.addView(divider())
         val visible = filteredEntries()
         val data = column()
         if (reload && entries.isEmpty()) {
@@ -868,6 +879,7 @@ class MainActivity : ComponentActivity() {
             val db = InboxDatabase(this@MainActivity)
             val removed = try {
                 db.deleteMessage(messageId)
+                OfflineSyncStore(this@MainActivity, db).tombstoneForDeletedLocalMessage(messageId)
                 true
             } catch (_: Exception) {
                 false
@@ -915,11 +927,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun showMenu() {
-        AlertDialog.Builder(this).setItems(arrayOf("來源與隱私設定", "重新整理", "鎖定")) { _, index ->
+        AlertDialog.Builder(this).setItems(arrayOf("離線交換", "來源與隱私設定", "重新整理", "鎖定")) { _, index ->
             when (index) {
-                0 -> showSettings()
-                1 -> showInbox(true)
-                2 -> { unlocked = false; entries = emptyList(); showLock() }
+                0 -> startActivity(Intent(this@MainActivity, OfflineExchangeActivity::class.java))
+                1 -> showSettings()
+                2 -> showInbox(true)
+                3 -> { unlocked = false; entries = emptyList(); showLock() }
             }
         }.show()
     }

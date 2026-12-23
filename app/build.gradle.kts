@@ -282,6 +282,8 @@ dependencies {
     // any network, tracking, or UI library. No other runtime dependencies are added.
     implementation("androidx.activity:activity:1.9.2")
     testImplementation("junit:junit:4.13.2")
+    // JVM-only real JSON implementation for offline codec tests; never packaged in the APK.
+    testImplementation("org.json:json:20240303")
 
     // Instrumentation test only. These never ship inside the app APK.
     //
