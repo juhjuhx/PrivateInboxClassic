@@ -1,0 +1,1522 @@
+{
+  "fixture_id": "issue6-synthetic-ab-v1",
+  "fixture_version": 1,
+  "synthetic_only": true,
+  "notice": "All names, accounts, messages, identifiers and passphrases in this fixture are synthetic. Never add real chats, databases, exchange bundles, identifiers or device logs to this repository.",
+  "terms": {
+    "live_message": "A visible logical message. Observations of the same original message share one live message.",
+    "live_observation": "A visible capture from one device. Two observations may belong to one live message when a reliable platform message id or a manual link joins them.",
+    "unresolved_entry": "A visible observation whose account/thread attribution is not established. It is not counted as belonging to any known room.",
+    "known_room": "A conversation attributed to a source application, account and thread. Same display titles in different accounts are different rooms."
+  },
+  "devices": {
+    "A": {
+      "device_id": "dev_synth_A",
+      "passphrase": "SYNTHETIC-ONLY-A-passphrase-v1"
+    },
+    "B": {
+      "device_id": "dev_synth_B",
+      "passphrase": "SYNTHETIC-ONLY-B-passphrase-v1"
+    }
+  },
+  "wrong_passphrase": "SYNTHETIC-ONLY-WRONG-passphrase-v1",
+  "accounts": [
+    {
+      "account_id": "acct_synth_personal",
+      "source_application": "jp.naver.line.android",
+      "display_name": "[SYNTH] Personal"
+    },
+    {
+      "account_id": "acct_synth_work",
+      "source_application": "jp.naver.line.android",
+      "display_name": "[SYNTH] Work"
+    }
+  ],
+  "rooms": [
+    {
+      "room_ref": "room_personal_family",
+      "account_id": "acct_synth_personal",
+      "source_application": "jp.naver.line.android",
+      "thread_id": "family",
+      "thread_title": "[SYNTH] 家人群",
+      "is_group": true
+    },
+    {
+      "room_ref": "room_work_family",
+      "account_id": "acct_synth_work",
+      "source_application": "jp.naver.line.android",
+      "thread_id": "family",
+      "thread_title": "[SYNTH] 家人群",
+      "is_group": true
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "A-core-001",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_a_only",
+      "platform_message_id": "line:personal:family:0001",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 甲",
+      "body": "[SYNTH A] 只有 A 收到的訊息",
+      "source_timestamp": 1760000001000,
+      "received_at": 1760000009000,
+      "session_id": "sess_A_before_relogin"
+    },
+    {
+      "observation_id": "A-core-002",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_shared",
+      "platform_message_id": "line:personal:family:0002",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH AB] 兩端共同收到的訊息",
+      "source_timestamp": 1760000002000,
+      "received_at": 1760000009300,
+      "session_id": "sess_A_before_relogin"
+    },
+    {
+      "observation_id": "B-core-001",
+      "device": "B",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_shared",
+      "platform_message_id": "line:personal:family:0002",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH AB] 兩端共同收到的訊息",
+      "source_timestamp": 1760000002000,
+      "received_at": 1760000008700,
+      "session_id": "sess_B_original"
+    },
+    {
+      "observation_id": "B-core-002",
+      "device": "B",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_b_only",
+      "platform_message_id": "line:personal:family:0003",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 丙",
+      "body": "[SYNTH B] 只有 B 收到的訊息",
+      "source_timestamp": 1760000003000,
+      "received_at": 1760000008800,
+      "session_id": "sess_B_original"
+    },
+    {
+      "observation_id": "A-account-001",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_personal_p1",
+      "platform_message_id": "line:personal:family:0100",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 甲",
+      "body": "[SYNTH 個人] 家人群約週末",
+      "source_timestamp": 1760000100000,
+      "received_at": 1760000100500,
+      "session_id": "sess_A_accounts"
+    },
+    {
+      "observation_id": "A-account-002",
+      "device": "A",
+      "room_ref": "room_work_family",
+      "message_ref": "m_work_w1",
+      "platform_message_id": "line:work:family:0100",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 經理",
+      "body": "[SYNTH 工作] 家人群明早會議",
+      "source_timestamp": 1760000101000,
+      "received_at": 1760000101500,
+      "session_id": "sess_A_accounts"
+    },
+    {
+      "observation_id": "B-account-001",
+      "device": "B",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_personal_p2",
+      "platform_message_id": "line:personal:family:0101",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH 個人] 家人群回覆",
+      "source_timestamp": 1760000102000,
+      "received_at": 1760000102500,
+      "session_id": "sess_B_accounts"
+    },
+    {
+      "observation_id": "B-account-002",
+      "device": "B",
+      "room_ref": "room_work_family",
+      "message_ref": "m_work_w2",
+      "platform_message_id": "line:work:family:0101",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 同事",
+      "body": "[SYNTH 工作] 家人群會議連結",
+      "source_timestamp": 1760000103000,
+      "received_at": 1760000103500,
+      "session_id": "sess_B_accounts"
+    },
+    {
+      "observation_id": "A-relogin-001",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_relogin_pre",
+      "platform_message_id": "line:personal:family:0200",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 甲",
+      "body": "[SYNTH 重登前] 同一帳號的訊息",
+      "source_timestamp": 1760000200000,
+      "received_at": 1760000200500,
+      "session_id": "sess_A_before_relogin"
+    },
+    {
+      "observation_id": "A-relogin-002",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_relogin_post",
+      "platform_message_id": "line:personal:family:0201",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 甲",
+      "body": "[SYNTH 重登後] 同一帳號的訊息",
+      "source_timestamp": 1760000201000,
+      "received_at": 1760000201500,
+      "session_id": "sess_A_after_relogin"
+    },
+    {
+      "observation_id": "B-relogin-001",
+      "device": "B",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_relogin_b",
+      "platform_message_id": "line:personal:family:0202",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH B] 另一端收到的後續",
+      "source_timestamp": 1760000202000,
+      "received_at": 1760000202500,
+      "session_id": "sess_B_original"
+    },
+    {
+      "observation_id": "A-sametext-001",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_same_unidentified_A1",
+      "platform_message_id": null,
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH] 好",
+      "source_timestamp": 1760000300000,
+      "received_at": 1760000300100,
+      "session_id": "sess_A_sametext"
+    },
+    {
+      "observation_id": "A-sametext-002",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_same_unidentified_A2",
+      "platform_message_id": null,
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH] 好",
+      "source_timestamp": 1760000300000,
+      "received_at": 1760000300200,
+      "session_id": "sess_A_sametext"
+    },
+    {
+      "observation_id": "A-sametext-003",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_same_with_id_1",
+      "platform_message_id": "line:personal:family:0300",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH] 好",
+      "source_timestamp": 1760000300000,
+      "received_at": 1760000300300,
+      "session_id": "sess_A_sametext"
+    },
+    {
+      "observation_id": "A-sametext-004",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_same_with_id_2",
+      "platform_message_id": "line:personal:family:0301",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH] 好",
+      "source_timestamp": 1760000300000,
+      "received_at": 1760000300400,
+      "session_id": "sess_A_sametext"
+    },
+    {
+      "observation_id": "B-sametext-001",
+      "device": "B",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_same_unidentified_B1",
+      "platform_message_id": null,
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH] 好",
+      "source_timestamp": 1760000300000,
+      "received_at": 1760000300150,
+      "session_id": "sess_B_sametext"
+    },
+    {
+      "observation_id": "B-sametext-002",
+      "device": "B",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_same_unidentified_B2",
+      "platform_message_id": null,
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH] 好",
+      "source_timestamp": 1760000300000,
+      "received_at": 1760000300250,
+      "session_id": "sess_B_sametext"
+    },
+    {
+      "observation_id": "A-unknown-001",
+      "device": "A",
+      "room_ref": null,
+      "account_id": null,
+      "source_application": "jp.naver.line.android",
+      "thread_id": "family",
+      "thread_title": "[SYNTH] 家人群",
+      "message_ref": "m_unknown_A",
+      "platform_message_id": "line:unknown:family:0400",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 戊",
+      "body": "[SYNTH ?] 缺少帳號線索",
+      "source_timestamp": 1760000400000,
+      "received_at": 1760000400100,
+      "session_id": "sess_A_unknown"
+    },
+    {
+      "observation_id": "B-unknown-001",
+      "device": "B",
+      "room_ref": null,
+      "account_id": null,
+      "source_application": "jp.naver.line.android",
+      "thread_id": "family",
+      "thread_title": "[SYNTH] 家人群",
+      "message_ref": "m_unknown_B",
+      "platform_message_id": "line:unknown:family:0401",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 戊",
+      "body": "[SYNTH ?] 另一端也缺帳號",
+      "source_timestamp": 1760000401000,
+      "received_at": 1760000401100,
+      "session_id": "sess_B_unknown"
+    },
+    {
+      "observation_id": "A-clock-001",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_clock_late",
+      "platform_message_id": "line:personal:family:0503",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 甲",
+      "body": "[SYNTH 時序] 先收到但來源時間較晚",
+      "source_timestamp": 1760000503000,
+      "received_at": 1760000503100,
+      "session_id": "sess_A_clock"
+    },
+    {
+      "observation_id": "A-clock-002",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_clock_early",
+      "platform_message_id": "line:personal:family:0501",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 乙",
+      "body": "[SYNTH 時序] 後收到但來源時間較早",
+      "source_timestamp": 1760000501000,
+      "received_at": 1760000503200,
+      "session_id": "sess_A_clock"
+    },
+    {
+      "observation_id": "A-clock-003",
+      "device": "A",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_clock_middle",
+      "platform_message_id": "line:personal:family:0502",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 丙",
+      "body": "[SYNTH 時序] A 的中間訊息",
+      "source_timestamp": 1760000502000,
+      "received_at": 1760000503300,
+      "session_id": "sess_A_clock"
+    },
+    {
+      "observation_id": "B-clock-001",
+      "device": "B",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_clock_tie_B1",
+      "platform_message_id": "line:personal:family:0504",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 丁",
+      "body": "[SYNTH 時序] B 同時刻第一則",
+      "source_timestamp": 1760000502000,
+      "received_at": 1760000502500,
+      "session_id": "sess_B_clock"
+    },
+    {
+      "observation_id": "B-clock-002",
+      "device": "B",
+      "room_ref": "room_personal_family",
+      "message_ref": "m_clock_tie_B2",
+      "platform_message_id": "line:personal:family:0505",
+      "message_kind": "GROUP_MESSAGE",
+      "sender": "[SYNTH] 丁",
+      "body": "[SYNTH 時序] B 同時刻第二則",
+      "source_timestamp": 1760000502000,
+      "received_at": 1760000502600,
+      "session_id": "sess_B_clock"
+    }
+  ],
+  "legacy_v1_exports": [
+    {
+      "file": "legacy-v1/a_v1_old_family.picbox",
+      "device": "A",
+      "export_id": "legacy-v1-A-old-family",
+      "export_created_at": 1759999999500,
+      "messages": [
+        {
+          "observation_id": "A-legacy-v1-001",
+          "message_ref": "m_legacy_v1_old",
+          "room_ref": "room_personal_family",
+          "message_kind": "GROUP_MESSAGE",
+          "sender": "[SYNTH] 乙",
+          "body": "[SYNTH V1] 升級前只有 A 收到的舊訊息",
+          "source_timestamp": 1759999998000,
+          "received_at": 1759999999000
+        }
+      ]
+    }
+  ],
+  "negative_exports": [
+    {
+      "file": "legacy-v1/future-header-v2.picbox",
+      "from_legacy_file": "legacy-v1/a_v1_old_family.picbox",
+      "header_schema_version": 2
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "core_first_delivery",
+      "title": "First deliverable: one exclusive + one shared message per device",
+      "start": {
+        "A": [
+          "A-core-001",
+          "A-core-002"
+        ],
+        "B": [
+          "B-core-001",
+          "B-core-002"
+        ]
+      },
+      "initial_expected": {
+        "A": {
+          "known_rooms": 1,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0
+        },
+        "B": {
+          "known_rooms": 1,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0
+        }
+      },
+      "steps": [
+        {
+          "action": "exchange_initial_bundles",
+          "detail": "A imports B's pre-exchange bundle and B imports A's pre-exchange bundle.",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "timeline_refs": [
+                "m_a_only",
+                "m_shared",
+                "m_b_only"
+              ],
+              "provenance": {
+                "m_a_only": [
+                  "A"
+                ],
+                "m_shared": [
+                  "A",
+                  "B"
+                ],
+                "m_b_only": [
+                  "B"
+                ]
+              }
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "timeline_refs": [
+                "m_a_only",
+                "m_shared",
+                "m_b_only"
+              ],
+              "provenance": {
+                "m_a_only": [
+                  "A"
+                ],
+                "m_shared": [
+                  "A",
+                  "B"
+                ],
+                "m_b_only": [
+                  "B"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "action": "reimport_initial_bundles_to_both",
+          "detail": "Replay both original bundles to both devices twice more; the import preview must report no new rows before commit.",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "new_live_messages": 0,
+              "new_live_observations": 0
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "new_live_messages": 0,
+              "new_live_observations": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "same_name_accounts",
+      "title": "Same display title and raw thread id under two accounts stay separate",
+      "start": {
+        "A": [
+          "A-account-001",
+          "A-account-002"
+        ],
+        "B": [
+          "B-account-001",
+          "B-account-002"
+        ]
+      },
+      "initial_expected": {
+        "A": {
+          "known_rooms": 2,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0
+        },
+        "B": {
+          "known_rooms": 2,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0
+        }
+      },
+      "steps": [
+        {
+          "action": "exchange_initial_bundles",
+          "expected": {
+            "A": {
+              "known_rooms": 2,
+              "live_messages": 4,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "rooms": {
+                "room_personal_family": {
+                  "live_messages": 2,
+                  "refs": [
+                    "m_personal_p1",
+                    "m_personal_p2"
+                  ]
+                },
+                "room_work_family": {
+                  "live_messages": 2,
+                  "refs": [
+                    "m_work_w1",
+                    "m_work_w2"
+                  ]
+                }
+              }
+            },
+            "B": {
+              "known_rooms": 2,
+              "live_messages": 4,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "rooms": {
+                "room_personal_family": {
+                  "live_messages": 2,
+                  "refs": [
+                    "m_personal_p1",
+                    "m_personal_p2"
+                  ]
+                },
+                "room_work_family": {
+                  "live_messages": 2,
+                  "refs": [
+                    "m_work_w1",
+                    "m_work_w2"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "action": "attempt_manual_room_link_across_accounts",
+          "detail": "Explicitly try to link room_work_family into room_personal_family; both are titled the same but have different account ids.",
+          "expected": {
+            "A": {
+              "known_rooms": 2,
+              "live_messages": 4,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "error": "CROSS_ACCOUNT_LINK_REFUSED"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "relogin_same_account",
+      "title": "Relogin changes session metadata, not account or room identity",
+      "start": {
+        "A": [
+          "A-relogin-001",
+          "A-relogin-002"
+        ],
+        "B": [
+          "B-relogin-001"
+        ]
+      },
+      "steps": [
+        {
+          "action": "exchange_initial_bundles",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 3,
+              "unresolved_entries": 0,
+              "timeline_refs": [
+                "m_relogin_pre",
+                "m_relogin_post",
+                "m_relogin_b"
+              ]
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 3,
+              "unresolved_entries": 0,
+              "timeline_refs": [
+                "m_relogin_pre",
+                "m_relogin_post",
+                "m_relogin_b"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "same_text_multiples",
+      "title": "Same text, sender and source timestamp never auto-collapse; reliable ids stay distinct; manual links are revocable",
+      "start": {
+        "A": [
+          "A-sametext-001",
+          "A-sametext-002",
+          "A-sametext-003",
+          "A-sametext-004"
+        ],
+        "B": [
+          "B-sametext-001",
+          "B-sametext-002"
+        ]
+      },
+      "initial_expected": {
+        "A": {
+          "known_rooms": 1,
+          "live_messages": 4,
+          "live_observations": 4,
+          "unresolved_entries": 0
+        },
+        "B": {
+          "known_rooms": 1,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0
+        }
+      },
+      "steps": [
+        {
+          "action": "exchange_initial_bundles",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 6,
+              "live_observations": 6,
+              "unresolved_entries": 0
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 6,
+              "live_observations": 6,
+              "unresolved_entries": 0
+            }
+          }
+        },
+        {
+          "action": "manual_link_observation_pair",
+          "detail": "On A only, link A-sametext-001 with B-sametext-001 after human review. Do not touch the other four observations.",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 5,
+              "live_observations": 6,
+              "unresolved_entries": 0,
+              "linked_groups": [
+                [
+                  "A-sametext-001",
+                  "B-sametext-001"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "action": "unlink_observation_pair",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 6,
+              "live_observations": 6,
+              "unresolved_entries": 0,
+              "linked_groups": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown_account_attribution",
+      "title": "Missing account stays unattributed; manual room attribution and unlink are explicit",
+      "start": {
+        "A": [
+          "A-core-001",
+          "A-core-002",
+          "A-unknown-001"
+        ],
+        "B": [
+          "B-core-001",
+          "B-core-002",
+          "B-unknown-001"
+        ]
+      },
+      "initial_expected": {
+        "A": {
+          "known_rooms": 1,
+          "live_messages": 3,
+          "live_observations": 3,
+          "unresolved_entries": 1
+        },
+        "B": {
+          "known_rooms": 1,
+          "live_messages": 3,
+          "live_observations": 3,
+          "unresolved_entries": 1
+        }
+      },
+      "steps": [
+        {
+          "action": "exchange_initial_bundles",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 5,
+              "live_observations": 6,
+              "unresolved_entries": 2,
+              "rooms": {
+                "room_personal_family": {
+                  "live_messages": 3
+                }
+              }
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 5,
+              "live_observations": 6,
+              "unresolved_entries": 2,
+              "rooms": {
+                "room_personal_family": {
+                  "live_messages": 3
+                }
+              }
+            }
+          }
+        },
+        {
+          "action": "manual_attribute_unresolved_to_room",
+          "detail": "On A only, attribute A-unknown-001 to room_personal_family. B-unknown-001 remains unresolved and is not implicitly linked.",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 5,
+              "live_observations": 6,
+              "unresolved_entries": 1,
+              "rooms": {
+                "room_personal_family": {
+                  "live_messages": 4
+                }
+              }
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 5,
+              "live_observations": 6,
+              "unresolved_entries": 2,
+              "rooms": {
+                "room_personal_family": {
+                  "live_messages": 3
+                }
+              }
+            }
+          }
+        },
+        {
+          "action": "unlink_manual_room_attribution",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 5,
+              "live_observations": 6,
+              "unresolved_entries": 2,
+              "rooms": {
+                "room_personal_family": {
+                  "live_messages": 3
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "out_of_order_clocks",
+      "title": "Timeline uses source timestamps, not arrival or import order; equal timestamps have a stable order",
+      "start": {
+        "A": [
+          "A-clock-001",
+          "A-clock-002",
+          "A-clock-003"
+        ],
+        "B": [
+          "B-clock-001",
+          "B-clock-002"
+        ]
+      },
+      "initial_expected": {
+        "A": {
+          "known_rooms": 1,
+          "live_messages": 3,
+          "live_observations": 3,
+          "timeline_timestamps": [
+            1760000501000,
+            1760000502000,
+            1760000503000
+          ]
+        },
+        "B": {
+          "known_rooms": 1,
+          "live_messages": 2,
+          "live_observations": 2,
+          "timeline_timestamps": [
+            1760000502000,
+            1760000502000
+          ]
+        }
+      },
+      "steps": [
+        {
+          "action": "exchange_initial_bundles_both_import_orders",
+          "detail": "Compare A-first and B-first import into fresh synthetic stores. Both must produce the same timeline order.",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 5,
+              "live_observations": 5,
+              "timeline_timestamps": [
+                1760000501000,
+                1760000502000,
+                1760000502000,
+                1760000502000,
+                1760000503000
+              ],
+              "tie_refs": [
+                "m_clock_middle",
+                "m_clock_tie_B1",
+                "m_clock_tie_B2"
+              ],
+              "tie_order_stable_across_import_orders": true
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 5,
+              "live_observations": 5,
+              "timeline_timestamps": [
+                1760000501000,
+                1760000502000,
+                1760000502000,
+                1760000502000,
+                1760000503000
+              ],
+              "tie_refs": [
+                "m_clock_middle",
+                "m_clock_tie_B1",
+                "m_clock_tie_B2"
+              ],
+              "tie_order_stable_across_import_orders": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong_password_atomic",
+      "title": "Wrong password writes nothing",
+      "start": {
+        "B": [
+          "B-core-001",
+          "B-core-002"
+        ]
+      },
+      "initial_expected": {
+        "B": {
+          "known_rooms": 1,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0,
+          "tombstones": 0
+        }
+      },
+      "steps": [
+        {
+          "action": "import_bundle_with_wrong_passphrase",
+          "bundle": "A_core_initial",
+          "expected": {
+            "B": {
+              "error": "WRONG_PASSWORD_OR_TAMPERED",
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 0,
+              "state_unchanged": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tampered_or_truncated_atomic",
+      "title": "Truncated or modified bundle fails authentication and writes nothing",
+      "start": {
+        "B": [
+          "B-core-001",
+          "B-core-002"
+        ]
+      },
+      "initial_expected": {
+        "B": {
+          "known_rooms": 1,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0,
+          "tombstones": 0
+        }
+      },
+      "steps": [
+        {
+          "action": "import_truncated_and_bit_flipped_bundle",
+          "bundle": "A_core_initial",
+          "detail": "Two separate attempts: drop the final 8 bytes, then flip one ciphertext byte.",
+          "expected": {
+            "B": {
+              "error": "WRONG_PASSWORD_OR_TAMPERED",
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 0,
+              "state_unchanged": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unsupported_version_atomic",
+      "title": "Unknown container or payload version is rejected without guessing or writing",
+      "start": {
+        "B": [
+          "B-core-001",
+          "B-core-002"
+        ]
+      },
+      "initial_expected": {
+        "B": {
+          "known_rooms": 1,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0,
+          "tombstones": 0
+        }
+      },
+      "steps": [
+        {
+          "action": "import_legacy_v1_future_header_v2",
+          "file": "legacy-v1/future-header-v2.picbox",
+          "expected": {
+            "B": {
+              "error": "UNSUPPORTED_VERSION",
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 0,
+              "state_unchanged": true
+            }
+          }
+        },
+        {
+          "action": "import_authenticated_future_payload_version",
+          "detail": "After the new payload format exists, mutate only its payload version to an unknown value and re-authenticate with a synthetic test key.",
+          "expected": {
+            "B": {
+              "error": "UNSUPPORTED_VERSION",
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 0,
+              "state_unchanged": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mid_transaction_interruption_atomic",
+      "title": "Injected failure after staging a new observation rolls back the whole import",
+      "start": {
+        "B": [
+          "B-core-001",
+          "B-core-002"
+        ]
+      },
+      "initial_expected": {
+        "B": {
+          "known_rooms": 1,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0,
+          "tombstones": 0
+        }
+      },
+      "steps": [
+        {
+          "action": "import_bundle_with_fault_after_first_new_observation",
+          "bundle": "A_core_initial",
+          "expected": {
+            "B": {
+              "error": "INTERRUPTED_ROLLBACK",
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 0,
+              "state_unchanged": true
+            }
+          }
+        },
+        {
+          "action": "retry_same_bundle_without_fault",
+          "expected": {
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "timeline_refs": [
+                "m_a_only",
+                "m_shared",
+                "m_b_only"
+              ]
+            }
+          }
+        },
+        {
+          "action": "physical_power_loss_during_import",
+          "detail": "Kill only the isolated test process while its import transaction is open, reopen the database, and check WAL recovery.",
+          "expected": {
+            "B": {
+              "status": "NOT_TESTED",
+              "requires": "emulator or physical-device process-kill harness"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "insufficient_capacity_atomic",
+      "title": "Low storage and SQLite-full roll back without losing existing rows",
+      "start": {
+        "B": [
+          "B-core-001",
+          "B-core-002"
+        ]
+      },
+      "initial_expected": {
+        "B": {
+          "known_rooms": 1,
+          "live_messages": 2,
+          "live_observations": 2,
+          "unresolved_entries": 0,
+          "tombstones": 0
+        }
+      },
+      "steps": [
+        {
+          "action": "import_bundle_preflight_available_bytes_zero",
+          "bundle": "A_core_initial",
+          "expected": {
+            "B": {
+              "error": "INSUFFICIENT_CAPACITY",
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 0,
+              "state_unchanged": true
+            }
+          }
+        },
+        {
+          "action": "import_bundle_with_sqlite_full_fault_mid_transaction",
+          "bundle": "A_core_initial",
+          "expected": {
+            "B": {
+              "error": "INSUFFICIENT_CAPACITY",
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 0,
+              "state_unchanged": true
+            }
+          }
+        },
+        {
+          "action": "retry_same_bundle_after_capacity_restored",
+          "expected": {
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "local_delete_old_bundle_replay",
+      "title": "Local-only delete hides the message on one device; old bundles cannot resurrect it there and do not delete it on the other",
+      "start": {
+        "A": [
+          "A-core-001",
+          "A-core-002",
+          "B-core-001",
+          "B-core-002"
+        ],
+        "B": [
+          "A-core-001",
+          "A-core-002",
+          "B-core-001",
+          "B-core-002"
+        ]
+      },
+      "steps": [
+        {
+          "action": "B_local_delete_shared_message",
+          "message_ref": "m_shared",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "tombstones": 0
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "exportable_tombstones": 0,
+              "hidden_refs": [
+                "m_shared"
+              ]
+            }
+          }
+        },
+        {
+          "action": "export_B_post_delete_and_import_into_A",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "tombstones": 0
+            }
+          }
+        },
+        {
+          "action": "replay_old_A_core_initial_and_old_B_core_initial_to_both",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "tombstones": 0
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "hidden_refs": [
+                "m_shared"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "both_end_delete_old_bundle_replay",
+      "title": "Both-end delete propagates one tombstone; replaying old bundles on either device cannot resurrect the message",
+      "start": {
+        "A": [
+          "A-core-001",
+          "A-core-002",
+          "B-core-001",
+          "B-core-002"
+        ],
+        "B": [
+          "A-core-001",
+          "A-core-002",
+          "B-core-001",
+          "B-core-002"
+        ]
+      },
+      "steps": [
+        {
+          "action": "B_delete_shared_message_for_both_ends",
+          "message_ref": "m_shared",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 4,
+              "unresolved_entries": 0,
+              "tombstones": 0
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "exportable_tombstones": 1,
+              "hidden_refs": [
+                "m_shared"
+              ]
+            }
+          }
+        },
+        {
+          "action": "export_B_post_delete_and_import_into_A",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "hidden_refs": [
+                "m_shared"
+              ]
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "hidden_refs": [
+                "m_shared"
+              ]
+            }
+          }
+        },
+        {
+          "action": "replay_old_A_core_initial_and_old_B_core_initial_to_both_then_reimport_post_delete_bundle",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "hidden_refs": [
+                "m_shared"
+              ],
+              "live_refs": [
+                "m_a_only",
+                "m_b_only"
+              ]
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "hidden_refs": [
+                "m_shared"
+              ],
+              "live_refs": [
+                "m_a_only",
+                "m_b_only"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "legacy_v1_import_replay_and_delete",
+      "title": "Legacy V1 package imports as unattributed legacy observations, is idempotent, needs manual room attribution, and cannot resurrect after local or both-end delete",
+      "start": {
+        "B": [
+          "B-core-001",
+          "B-core-002"
+        ]
+      },
+      "steps": [
+        {
+          "action": "import_legacy_v1_with_matching_passphrase",
+          "file": "legacy-v1/a_v1_old_family.picbox",
+          "expected": {
+            "B": {
+              "warning": "LEGACY_V1_UNATTRIBUTED",
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 3,
+              "unresolved_entries": 1,
+              "rooms": {
+                "room_personal_family": {
+                  "live_messages": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "action": "reimport_same_legacy_v1_bundle",
+          "file": "legacy-v1/a_v1_old_family.picbox",
+          "expected": {
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 3,
+              "unresolved_entries": 1,
+              "new_live_messages": 0,
+              "new_live_observations": 0
+            }
+          }
+        },
+        {
+          "action": "manual_attribute_legacy_v1_observation",
+          "observation_ref": "m_legacy_v1_old",
+          "room_ref": "room_personal_family",
+          "expected": {
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 3,
+              "live_observations": 3,
+              "unresolved_entries": 0,
+              "rooms": {
+                "room_personal_family": {
+                  "live_messages": 3
+                }
+              }
+            }
+          }
+        },
+        {
+          "action": "B_local_delete_legacy_observation_then_replay_old_v1_bundle",
+          "file": "legacy-v1/a_v1_old_family.picbox",
+          "expected": {
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "hidden_refs": [
+                "m_legacy_v1_old"
+              ]
+            }
+          }
+        },
+        {
+          "action": "both_end_delete_legacy_observation_then_export_to_A_and_replay_v1_on_A",
+          "detail": "Use a fresh B state with the legacy observation imported and attributed. Both-end delete it, export tombstone to A, then replay the old V1 bundle on A.",
+          "expected": {
+            "A": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "hidden_refs": [
+                "m_legacy_v1_old"
+              ]
+            },
+            "B": {
+              "known_rooms": 1,
+              "live_messages": 2,
+              "live_observations": 2,
+              "unresolved_entries": 0,
+              "tombstones": 1,
+              "hidden_refs": [
+                "m_legacy_v1_old"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "upgrade_restore_no_silent_loss",
+      "title": "Existing v6 rows survive additive upgrade as legacy unattributed observations; no silent loss",
+      "start": {
+        "B": [
+          "B-core-001",
+          "B-core-002",
+          "B-account-001",
+          "B-account-002",
+          "B-relogin-001",
+          "B-sametext-001",
+          "B-sametext-002",
+          "B-unknown-001",
+          "B-clock-001",
+          "B-clock-002"
+        ]
+      },
+      "steps": [
+        {
+          "action": "upgrade_existing_v6_database_to_new_schema",
+          "detail": "Treat the ten seeded rows as pre-v7 captures: v6 stored encrypted content, package, times and local canonical grouping, but no source account, platform message id or thread id. Upgrade must keep every row and backfill one legacy observation per row; it must not invent account attribution from a shared title.",
+          "expected": {
+            "B": {
+              "known_rooms": 0,
+              "live_messages": 10,
+              "live_observations": 10,
+              "unresolved_entries": 10,
+              "existing_rows_preserved": true,
+              "attribution": "LEGACY_UNATTRIBUTED"
+            }
+          }
+        },
+        {
+          "action": "logical_export_after_upgrade_into_fresh_store",
+          "detail": "Encrypted logical export/import into a fresh isolated store, never a DB/WAL copy. Legacy observations stay unattributed; no account is guessed from the shared title.",
+          "expected": {
+            "fresh": {
+              "known_rooms": 0,
+              "live_messages": 10,
+              "live_observations": 10,
+              "unresolved_entries": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "restore_new_format_attributed_no_silent_loss",
+      "title": "New attributed observations survive logical export/import into a fresh store with account separation",
+      "start": {
+        "B": [
+          "B-core-001",
+          "B-core-002",
+          "B-account-001",
+          "B-account-002",
+          "B-relogin-001",
+          "B-sametext-001",
+          "B-sametext-002",
+          "B-unknown-001",
+          "B-clock-001",
+          "B-clock-002"
+        ]
+      },
+      "initial_expected": {
+        "B": {
+          "known_rooms": 2,
+          "live_messages": 10,
+          "live_observations": 10,
+          "unresolved_entries": 1
+        }
+      },
+      "steps": [
+        {
+          "action": "export_all_then_import_into_fresh_isolated_store",
+          "detail": "Treat the ten observations as captured under the new format, so account and thread metadata exists. Both-end tombstones travel; local-only tombstones and manual links are not portable. This is encrypted logical export/import, never a DB/WAL copy.",
+          "expected": {
+            "fresh": {
+              "known_rooms": 2,
+              "live_messages": 10,
+              "live_observations": 10,
+              "unresolved_entries": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
